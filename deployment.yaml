@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-receptionist
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ai-receptionist
+  template:
+    metadata:
+      labels:
+        app: ai-receptionist
+    spec:
+      containers:
+      - name: ai-receptionist
+        image: ai-receptionist:latest
+        imagePullPolicy: Never
+        env:
+        - name: GROQ_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: ai-secrets
+              key: GROQ_API_KEY
+        - name: ELEVENLABS_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: ai-secrets
+              key: ELEVENLABS_API_KEY

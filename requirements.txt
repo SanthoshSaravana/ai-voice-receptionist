@@ -1,0 +1,10 @@
+anthropic
+groq
+elevenlabs
+openai-whisper
+sounddevice
+scipy
+pygame
+gspread
+google-auth
+python-dotenv
